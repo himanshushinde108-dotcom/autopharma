@@ -1,0 +1,5 @@
+##fileformat=VCFv4.2
+##source=AutoPharma_Sequencer
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+7	55181378	.	G	A	.	PASS	.
+17	7674220	.	C	T	.	PASS	.

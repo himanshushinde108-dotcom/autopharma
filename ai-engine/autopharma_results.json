@@ -1,0 +1,10 @@
+[
+    {
+        "mutation_id": "chr7:55181378G>A",
+        "clinical_report": "Analysis safely aborted for this mutation due to persistent network timeouts."
+    },
+    {
+        "mutation_id": "chr17:7674220C>T",
+        "clinical_report": "Analysis safely aborted for this mutation due to persistent network timeouts."
+    }
+]
