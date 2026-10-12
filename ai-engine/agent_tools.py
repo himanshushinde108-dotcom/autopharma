@@ -7,12 +7,13 @@ from pathlib import Path
 @tool
 def ensembl_variant_predictor(chrom: str, pos: int, ref: str, alt: str) -> dict:
     """
-    Use this tool when you are given an unknown or novel genetic mutation (where the ID is missing or '.').
+    Annotate a genomic variant with Ensembl VEP.
     You must provide the chromosome (chrom), position (pos), reference base (ref), and alternate base (alt).
     This tool queries the Ensembl VEP API and returns the name of the affected gene and the biological impact.
     """
     url = "https://rest.ensembl.org/vep/human/region"
-    variant_str = f"{chrom}:{pos}-{pos}:1/{alt}"
+    chrom = str(chrom).removeprefix("chr")
+    variant_str = f"{chrom} {pos} {pos} {ref}/{alt} 1"
     
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
     payload = {"variants": [variant_str]}
@@ -22,9 +23,13 @@ def ensembl_variant_predictor(chrom: str, pos: int, ref: str, alt: str) -> dict:
         try:
             response = requests.post(url, headers=headers, json=payload, timeout=15)
             if response.status_code == 429 or response.status_code >= 500:
-                time.sleep(2 ** attempt)
+                if attempt < 2:
+                    time.sleep(2 ** attempt)
                 continue
-                
+
+            if response.status_code >= 400:
+                return {"error": f"Ensembl VEP returned HTTP {response.status_code}: {response.text}"}
+
             response.raise_for_status()
             data = response.json()
             
@@ -33,13 +38,35 @@ def ensembl_variant_predictor(chrom: str, pos: int, ref: str, alt: str) -> dict:
                 
             result = data[0]
             consequences = result.get("transcript_consequences", [])
-            
+            consequence = consequences[0] if consequences else {}
+
             return {
-                "affected_gene": consequences[0].get("gene_symbol", "Unknown") if consequences else "Unknown",
-                "mutation_impact": consequences[0].get("consequence_terms", ["Unknown"])[0] if consequences else "Unknown"
+                "input_coordinate": variant_str,
+                "variant_allele": result.get("allele_string", f"{ref}/{alt}"),
+                "affected_gene": consequence.get("gene_symbol", "Unknown"),
+                "gene_id": consequence.get("gene_id", ""),
+                "transcript_id": consequence.get("transcript_id", ""),
+                "mutation_impact": consequence.get("consequence_terms", ["Unknown"])[0],
+                "most_severe_consequence": result.get("most_severe_consequence", "Unknown"),
+                "hgvsc": consequence.get("hgvsc", ""),
+                "hgvsp": consequence.get("hgvsp", ""),
+                "transcript_consequences": [
+                    {
+                        "gene_symbol": item.get("gene_symbol", ""),
+                        "gene_id": item.get("gene_id", ""),
+                        "transcript_id": item.get("transcript_id", ""),
+                        "consequence_terms": item.get("consequence_terms", []),
+                        "impact": item.get("impact", ""),
+                        "hgvsc": item.get("hgvsc", ""),
+                        "hgvsp": item.get("hgvsp", ""),
+                    }
+                    for item in consequences
+                ]
             }
             
-        except requests.exceptions.RequestException:
+        except requests.exceptions.RequestException as error:
+            if attempt == 2:
+                return {"error": f"Ensembl request failed: {error}"}
             time.sleep(2 ** attempt)
             
     return {"error": "Failed to connect to Ensembl database."}
@@ -47,7 +74,7 @@ def ensembl_variant_predictor(chrom: str, pos: int, ref: str, alt: str) -> dict:
 @tool
 def drug_target_search(gene_name: str) -> list:
     """
-    Use this tool to find existing FDA-approved drugs that target a specific gene or protein.
+    Use this tool to find ChEMBL compounds with recorded mechanisms for a gene or protein target.
     Provide the gene symbol (e.g., 'TP53' or 'EGFR'). 
     It returns a short list of candidate drugs and how they interact with the target.
     """
@@ -59,7 +86,7 @@ def drug_target_search(gene_name: str) -> list:
         # Convert lazy queryset to a list to check if it's empty
         target_list = list(target_results)
         if not target_list:
-            return [{"error": f"No chemical targets found in ChEMBL for {gene_name}"}]
+            return []
             
         target_id = target_list[0]['target_chembl_id']
         print(f"  [Pharmacist] Found ChEMBL Target ID: {target_id}. Looking for drugs...")
@@ -69,7 +96,7 @@ def drug_target_search(gene_name: str) -> list:
         drug_list = list(drug_results)
         
         if not drug_list:
-            return [{"error": f"No known drugs found targeting {gene_name}"}]
+            return []
         
         drugs = []
         seen = set()
@@ -80,11 +107,14 @@ def drug_target_search(gene_name: str) -> list:
             # Fetch the human-readable molecule name
             molecule = new_client.molecule.get(drug_id)
             pref_name = molecule.get('pref_name') if molecule else None
-            
+
             if pref_name and pref_name not in seen:
                 seen.add(pref_name)
                 drugs.append({
                     "drug_name": pref_name,
+                    "molecule_chembl_id": drug_id,
+                    "target_chembl_id": target_id,
+                    "max_phase": molecule.get("max_phase"),
                     "action_type": entry.get('action_type', 'Unknown'),
                     "mechanism": entry.get('mechanism_of_action', 'Unknown')
                 })
@@ -140,40 +170,56 @@ def fetch_alphafold_structure(uniprot_id: str) -> str:
         return f"Error downloading AlphaFold structure: {str(e)}"
 
 @tool
-def pubmed_literature_search(query: str) -> str:
+def pubmed_literature_search(query: str) -> list[dict[str, str]]:
     """
     Searches PubMed for scientific literature and clinical trials.
     Use this to find citations and PMIDs to back up drug repurposing claims.
     """
     print(f"  [Literature Layer] -> Searching PubMed for: {query}...")
     
-    # NCBI E-utilities API
-    url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term={query}&retmode=json&retmax=3"
-    
+    base_url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+    headers = {"User-Agent": "AutoPharma/1.0 (literature lookup)"}
+
     try:
-        response = requests.get(url, timeout=15)
+        response = requests.get(
+            f"{base_url}/esearch.fcgi",
+            params={"db": "pubmed", "term": query, "retmode": "json", "retmax": 3},
+            headers=headers,
+            timeout=20
+        )
+        response.raise_for_status()
         data = response.json()
         id_list = data.get("esearchresult", {}).get("idlist", [])
         
         if not id_list:
-            return "No literature found for this query."
+            return []
             
-        # Fetch summaries for the found IDs
-        ids_str = ",".join(id_list)
-        summary_url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id={ids_str}&retmode=json"
-        sum_response = requests.get(summary_url, timeout=15)
-        sum_data = sum_response.json().get("result", {})
+        summary_response = requests.get(
+            f"{base_url}/esummary.fcgi",
+            params={"db": "pubmed", "id": ",".join(id_list), "retmode": "json"},
+            headers=headers,
+            timeout=20
+        )
+        summary_response.raise_for_status()
+        sum_data = summary_response.json().get("result", {})
         
-        results = []
+        results: list[dict[str, str]] = []
         for uid in id_list:
             article = sum_data.get(uid, {})
-            title = article.get("title", "Unknown Title")
-            results.append(f"PMID: {uid} | Title: {title}")
+            if not article:
+                continue
+            results.append({
+                "pmid": uid,
+                "title": article.get("title", "Unknown Title"),
+                "journal": article.get("fulljournalname", ""),
+                "pub_date": article.get("pubdate", ""),
+                "url": f"https://pubmed.ncbi.nlm.nih.gov/{uid}/"
+            })
             
-        return "\n".join(results)
+        return results
         
-    except Exception as e:
-        return f"Error connecting to PubMed: {str(e)}"
+    except (requests.exceptions.RequestException, ValueError, KeyError) as e:
+        return [{"error": f"PubMed lookup failed: {str(e)}"}]
 if __name__ == "__main__":
     # Let's test EGFR this time, which is a highly druggable cancer target
     test_gene = "EGFR"

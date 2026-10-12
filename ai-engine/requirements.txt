@@ -1,0 +1,9 @@
+chembl_webresource_client
+fastapi
+langchain
+langchain-google-genai
+pandas
+python-dotenv
+python-multipart
+requests
+uvicorn[standard]

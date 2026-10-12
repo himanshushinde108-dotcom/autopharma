@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AutoPharma logo">
+  <rect width="64" height="64" rx="18" fill="#0b1220"/>
+  <g fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round">
+    <path d="M19 16c8 0 10 6 10 16s-2 16-10 16"/>
+    <path d="M45 16c-8 0-10 6-10 16s2 16 10 16"/>
+    <path d="M24 16c8 7 8 14 0 22s-8 15 0 22"/>
+    <path d="M40 16c-8 7-8 14 0 22s8 15 0 22"/>
+  </g>
+  <circle cx="32" cy="32" r="4" fill="#94a3b8"/>
+</svg>

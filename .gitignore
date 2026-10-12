@@ -69,6 +69,7 @@ chroma_db/
 # Uploaded test patient files / temp runs
 backend-gateway/uploads/*
 !backend-gateway/uploads/.gitkeep
+ai-engine/data/wet_lab_runs/
 
 # ==========================================
 # 5. OS & Editor Metadata

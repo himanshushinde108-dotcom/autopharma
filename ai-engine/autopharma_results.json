@@ -1,10 +1,672 @@
 [
-    {
-        "mutation_id": "chr7:55181378G>A",
-        "clinical_report": "Analysis safely aborted for this mutation due to persistent network timeouts."
+  {
+    "mutation_id": "chr7:55181378C>T",
+    "variant_details": {
+      "chromosome": "7",
+      "position": 55181378,
+      "reference_allele": "C",
+      "alternate_allele": "T",
+      "vcf_id": ".",
+      "quality": ".",
+      "filter": "PASS",
+      "info": ".",
+      "format": "",
+      "sample_genotypes": {}
     },
-    {
-        "mutation_id": "chr17:7674220C>T",
-        "clinical_report": "Analysis safely aborted for this mutation due to persistent network timeouts."
-    }
+    "gene_name": "EGFR",
+    "ensembl_annotation": {
+      "input_coordinate": "7 55181378 55181378 C/T 1",
+      "variant_allele": "C/T",
+      "affected_gene": "EGFR",
+      "gene_id": "ENSG00000146648",
+      "transcript_id": "ENST00000275493",
+      "mutation_impact": "missense_variant",
+      "most_severe_consequence": "missense_variant",
+      "hgvsc": "",
+      "hgvsp": "",
+      "transcript_consequences": [
+        {
+          "gene_symbol": "EGFR",
+          "gene_id": "ENSG00000146648",
+          "transcript_id": "ENST00000275493",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "EGFR-AS1",
+          "gene_id": "ENSG00000224057",
+          "transcript_id": "ENST00000442411",
+          "consequence_terms": [
+            "non_coding_transcript_exon_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "EGFR",
+          "gene_id": "ENSG00000146648",
+          "transcript_id": "ENST00000450046",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "EGFR",
+          "gene_id": "ENSG00000146648",
+          "transcript_id": "ENST00000455089",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "EGFR",
+          "gene_id": "ENSG00000146648",
+          "transcript_id": "ENST00000700145",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "EGFR-AS1",
+          "gene_id": "ENSG00000224057",
+          "transcript_id": "ENST00000836806",
+          "consequence_terms": [
+            "downstream_gene_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "EGFR",
+          "gene_id": "ENSG00000146648",
+          "transcript_id": "ENST00000898199",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "EGFR",
+          "gene_id": "ENSG00000146648",
+          "transcript_id": "ENST00000898200",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "EGFR",
+          "gene_id": "ENSG00000146648",
+          "transcript_id": "ENST00000898201",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "EGFR",
+          "gene_id": "ENSG00000146648",
+          "transcript_id": "ENST00000898202",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "EGFR",
+          "gene_id": "ENSG00000146648",
+          "transcript_id": "ENST00000998125",
+          "consequence_terms": [
+            "3_prime_UTR_variant",
+            "NMD_transcript_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "EGFR",
+          "gene_id": "ENSG00000146648",
+          "transcript_id": "ENST00001134423",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        }
+      ]
+    },
+    "drug_candidates": [
+      {
+        "drug_name": "PANITUMUMAB",
+        "molecule_chembl_id": "CHEMBL1201827",
+        "target_chembl_id": "CHEMBL203",
+        "max_phase": "4.0",
+        "action_type": "INHIBITOR",
+        "mechanism": "Epidermal growth factor receptor erbB1 inhibitor"
+      },
+      {
+        "drug_name": "CETUXIMAB",
+        "molecule_chembl_id": "CHEMBL1201577",
+        "target_chembl_id": "CHEMBL203",
+        "max_phase": "4.0",
+        "action_type": "INHIBITOR",
+        "mechanism": "Epidermal growth factor receptor erbB1 inhibitor"
+      },
+      {
+        "drug_name": "ERLOTINIB HYDROCHLORIDE",
+        "molecule_chembl_id": "CHEMBL1079742",
+        "target_chembl_id": "CHEMBL203",
+        "max_phase": "4.0",
+        "action_type": "INHIBITOR",
+        "mechanism": "Epidermal growth factor receptor erbB1 inhibitor"
+      }
+    ],
+    "literature": [
+      {
+        "pmid": "42807949",
+        "title": "Genomic and Transcriptomic Landscapes of MEN1-Wild-Type Low-Grade Metastatic Pancreatic NETs Uncover Key Oncogenic Drivers and Targetable Pathways.",
+        "journal": "International journal of biological sciences",
+        "pub_date": "2026",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42807949/",
+        "candidate_drug": "PANITUMUMAB"
+      },
+      {
+        "pmid": "42798176",
+        "title": "Systemic inflammation and prognosis in patients with RAS/BRAF wild-type metastatic colorectal cancer receiving anti-EGFR therapy: A real-world cohort study.",
+        "journal": "Colorectal disease : the official journal of the Association of Coloproctology of Great Britain and Ireland",
+        "pub_date": "2026 Oct",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42798176/",
+        "candidate_drug": "PANITUMUMAB"
+      },
+      {
+        "pmid": "42791169",
+        "title": "Population-Based Multicenter Real-World Outcomes of Encorafenib Plus Panitumumab in BRAF V600E-Mutated Metastatic Colorectal Cancer.",
+        "journal": "Clinical colorectal cancer",
+        "pub_date": "2026 Sep 2",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42791169/",
+        "candidate_drug": "PANITUMUMAB"
+      },
+      {
+        "pmid": "42859101",
+        "title": "EGFR Targeting With Afatinib and Cetuximab Versus Cetuximab Alone in Chemorefractory Wild-type RAS Metastatic Colorectal Cancer: A Randomized Phase II Study With Circulating Tumor Cell Analysis.",
+        "journal": "Clinical colorectal cancer",
+        "pub_date": "2026 Sep 18",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42859101/",
+        "candidate_drug": "CETUXIMAB"
+      },
+      {
+        "pmid": "42854821",
+        "title": "Development of a feline Cetuximab with therapeutic potential against feline oral squamous cell carcinoma.",
+        "journal": "Veterinary journal (London, England : 1997)",
+        "pub_date": "2026 Oct 9",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42854821/",
+        "candidate_drug": "CETUXIMAB"
+      },
+      {
+        "pmid": "42837492",
+        "title": "Pathologic complete response after first-line tislelizumab, cetuximab, and dabrafenib in microsatellite-stable BRAF V600E-mutant metastatic colorectal cancer: a case report.",
+        "journal": "Anti-cancer drugs",
+        "pub_date": "2026 Sep 30",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42837492/",
+        "candidate_drug": "CETUXIMAB"
+      },
+      {
+        "pmid": "42716152",
+        "title": "A liposome-in-hydrogel hybrid system for spatially targeted delivery and prolonged intradermal retention of vitamin K1 against EGFR inhibitor-induced skin toxicity.",
+        "journal": "International journal of pharmaceutics",
+        "pub_date": "2026 Sep 9",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42716152/",
+        "candidate_drug": "ERLOTINIB HYDROCHLORIDE"
+      },
+      {
+        "pmid": "42709684",
+        "title": "EPHA2 and WNT reciprocally regulate MAPK-dependent gene expression in a pancreatic cancer model.",
+        "journal": "JCI insight",
+        "pub_date": "2026 Oct 8",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42709684/",
+        "candidate_drug": "ERLOTINIB HYDROCHLORIDE"
+      },
+      {
+        "pmid": "42549682",
+        "title": "JI017 Sensitizes EGFR-T790M NSCLC to Erlotinib by Extinguishing the STAT3-Survivin Axis.",
+        "journal": "Integrative cancer therapies",
+        "pub_date": "2026 Jan-Dec",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42549682/",
+        "candidate_drug": "ERLOTINIB HYDROCHLORIDE"
+      }
+    ],
+    "analysis_status": "evidence_found",
+    "wet_lab_recommended": false,
+    "clinical_report": "chr7:55181378C>T maps to EGFR in Ensembl. The reported consequence is missense_variant. This annotation describes predicted molecular effect; it does not establish that the variant causes disease or predicts treatment response. ChEMBL target/mechanism records: PANITUMUMAB: Epidermal growth factor receptor erbB1 inhibitor; CETUXIMAB: Epidermal growth factor receptor erbB1 inhibitor; ERLOTINIB HYDROCHLORIDE: Epidermal growth factor receptor erbB1 inhibitor. PubMed returned 9 literature record(s) for the target and candidate compounds. These records provide research context, not proof that a drug will work for this patient's variant; clinical review is required."
+  },
+  {
+    "mutation_id": "chr7:140753336A>T",
+    "variant_details": {
+      "chromosome": "7",
+      "position": 140753336,
+      "reference_allele": "A",
+      "alternate_allele": "T",
+      "vcf_id": ".",
+      "quality": ".",
+      "filter": "PASS",
+      "info": ".",
+      "format": "",
+      "sample_genotypes": {}
+    },
+    "gene_name": "BRAF",
+    "ensembl_annotation": {
+      "input_coordinate": "7 140753336 140753336 A/T 1",
+      "variant_allele": "A/T",
+      "affected_gene": "BRAF",
+      "gene_id": "ENSG00000157764",
+      "transcript_id": "ENST00000288602",
+      "mutation_impact": "missense_variant",
+      "most_severe_consequence": "missense_variant",
+      "hgvsc": "",
+      "hgvsp": "",
+      "transcript_consequences": [
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000288602",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000479537",
+          "consequence_terms": [
+            "missense_variant",
+            "NMD_transcript_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000496384",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000497784",
+          "consequence_terms": [
+            "3_prime_UTR_variant",
+            "NMD_transcript_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000642228",
+          "consequence_terms": [
+            "3_prime_UTR_variant",
+            "NMD_transcript_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000642875",
+          "consequence_terms": [
+            "intron_variant",
+            "non_coding_transcript_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000644120",
+          "consequence_terms": [
+            "non_coding_transcript_exon_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000644650",
+          "consequence_terms": [
+            "missense_variant",
+            "NMD_transcript_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000644905",
+          "consequence_terms": [
+            "non_coding_transcript_exon_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000644969",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000646730",
+          "consequence_terms": [
+            "3_prime_UTR_variant",
+            "NMD_transcript_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000646891",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000647434",
+          "consequence_terms": [
+            "intron_variant",
+            "NMD_transcript_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000867090",
+          "consequence_terms": [
+            "intron_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000867091",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000867092",
+          "consequence_terms": [
+            "intron_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000912600",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000912601",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000944245",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000995708",
+          "consequence_terms": [
+            "3_prime_UTR_variant",
+            "NMD_transcript_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00000995709",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00001080709",
+          "consequence_terms": [
+            "3_prime_UTR_variant",
+            "NMD_transcript_variant"
+          ],
+          "impact": "MODIFIER",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00001139502",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        },
+        {
+          "gene_symbol": "BRAF",
+          "gene_id": "ENSG00000157764",
+          "transcript_id": "ENST00001139503",
+          "consequence_terms": [
+            "missense_variant"
+          ],
+          "impact": "MODERATE",
+          "hgvsc": "",
+          "hgvsp": ""
+        }
+      ]
+    },
+    "drug_candidates": [
+      {
+        "drug_name": "DABRAFENIB MESYLATE",
+        "molecule_chembl_id": "CHEMBL2105729",
+        "target_chembl_id": "CHEMBL5145",
+        "max_phase": "4.0",
+        "action_type": "INHIBITOR",
+        "mechanism": "Serine/threonine-protein kinase B-raf inhibitor"
+      },
+      {
+        "drug_name": "REGORAFENIB",
+        "molecule_chembl_id": "CHEMBL1946170",
+        "target_chembl_id": "CHEMBL5145",
+        "max_phase": "4.0",
+        "action_type": "INHIBITOR",
+        "mechanism": "Serine/threonine-protein kinase B-raf inhibitor"
+      },
+      {
+        "drug_name": "SORAFENIB TOSYLATE",
+        "molecule_chembl_id": "CHEMBL1200485",
+        "target_chembl_id": "CHEMBL5145",
+        "max_phase": "4.0",
+        "action_type": "INHIBITOR",
+        "mechanism": "Serine/threonine-protein kinase B-raf inhibitor"
+      }
+    ],
+    "literature": [
+      {
+        "pmid": "35328215",
+        "title": "Update on International Medical Taxonomies of Biomarkers and Their Applications in Management of Thyroid Cancers.",
+        "journal": "Diagnostics (Basel, Switzerland)",
+        "pub_date": "2022 Mar 9",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35328215/",
+        "candidate_drug": "DABRAFENIB MESYLATE"
+      },
+      {
+        "pmid": "35023192",
+        "title": "Case report and literature review of BRAF-V600 inhibitors for treatment of papillary craniopharyngiomas: A potential treatment paradigm shift.",
+        "journal": "Journal of clinical pharmacy and therapeutics",
+        "pub_date": "2022 Jun",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35023192/",
+        "candidate_drug": "DABRAFENIB MESYLATE"
+      },
+      {
+        "pmid": "33335731",
+        "title": "Malignant gastrointestinal neuroectodermal tumor with BRAF mutation and a history of malignant melanoma: A case report.",
+        "journal": "Molecular and clinical oncology",
+        "pub_date": "2021 Feb",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33335731/",
+        "candidate_drug": "DABRAFENIB MESYLATE"
+      },
+      {
+        "pmid": "42830449",
+        "title": "REVERCE II: a phase II trial of regorafenib followed by anti-EGFR therapy versus reverse sequencing in refractory metastatic colorectal cancer.",
+        "journal": "The oncologist",
+        "pub_date": "2026 Oct 7",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42830449/",
+        "candidate_drug": "REGORAFENIB"
+      },
+      {
+        "pmid": "42794953",
+        "title": "FOLFOX Plus Bevacizumab Rechallenge Versus Regorafenib as Third-Line Treatment in Metastatic Colorectal Cancer: The Role of the Oxaliplatin-Free Interval.",
+        "journal": "Cancers",
+        "pub_date": "2026 Sep 16",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42794953/",
+        "candidate_drug": "REGORAFENIB"
+      },
+      {
+        "pmid": "42686374",
+        "title": "Overall survival of immunotherapy versus standard of care in chemorefractory microsatellite stable metastatic colorectal cancer: a propensity score matched analysis of 708 patients.",
+        "journal": "Journal for immunotherapy of cancer",
+        "pub_date": "2026 Sep 2",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42686374/",
+        "candidate_drug": "REGORAFENIB"
+      },
+      {
+        "pmid": "35328215",
+        "title": "Update on International Medical Taxonomies of Biomarkers and Their Applications in Management of Thyroid Cancers.",
+        "journal": "Diagnostics (Basel, Switzerland)",
+        "pub_date": "2022 Mar 9",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35328215/",
+        "candidate_drug": "SORAFENIB TOSYLATE"
+      },
+      {
+        "pmid": "28661484",
+        "title": "Sorafenib tosylate inhibits directly necrosome complex formation and protects in mouse models of inflammation and tissue injury.",
+        "journal": "Cell death & disease",
+        "pub_date": "2017 Jun 29",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28661484/",
+        "candidate_drug": "SORAFENIB TOSYLATE"
+      },
+      {
+        "pmid": "22653837",
+        "title": "Cyclic AMP/PKA-dependent paradoxical activation of Raf/MEK/ERK signaling in polycystin-2 defective mice treated with sorafenib.",
+        "journal": "Hepatology (Baltimore, Md.)",
+        "pub_date": "2012 Dec",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22653837/",
+        "candidate_drug": "SORAFENIB TOSYLATE"
+      }
+    ],
+    "analysis_status": "evidence_found",
+    "wet_lab_recommended": false,
+    "clinical_report": "chr7:140753336A>T maps to BRAF in Ensembl. The reported consequence is missense_variant. This annotation describes predicted molecular effect; it does not establish that the variant causes disease or predicts treatment response. ChEMBL target/mechanism records: DABRAFENIB MESYLATE: Serine/threonine-protein kinase B-raf inhibitor; REGORAFENIB: Serine/threonine-protein kinase B-raf inhibitor; SORAFENIB TOSYLATE: Serine/threonine-protein kinase B-raf inhibitor. PubMed returned 9 literature record(s) for the target and candidate compounds. These records provide research context, not proof that a drug will work for this patient's variant; clinical review is required."
+  }
 ]

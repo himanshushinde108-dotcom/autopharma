@@ -1,5 +1,5 @@
 ##fileformat=VCFv4.2
-##source=AutoPharma_Sequencer
+##source=AutoPharma_Synthetic_Generator
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
-7	55181378	.	G	A	.	PASS	.
-17	7674220	.	C	T	.	PASS	.
+7	55181378	.	C	T	.	PASS	.
+7	140753336	.	A	T	.	PASS	.
